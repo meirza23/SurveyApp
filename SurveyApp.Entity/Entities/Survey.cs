@@ -10,14 +10,14 @@ namespace SurveyApp.Entity.Entities
         public string Title { get; set; }
         public string Description { get; set; }
         public State State { get; set; }
-        public Guid? ImageId { get; set; }
+        public Guid ImageId { get; set; }
         public Image Image { get; set; }
         public Guid CategoryId { get; set; }
         public Category Category { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime FinishDate { get; set; }
-        public bool isArchived { get; set; }
-        public bool isTemplate { get; set; }
+        public bool IsArchived { get; set; }
+        public bool IsTemplate { get; set; }
     }
     public enum State
     {
