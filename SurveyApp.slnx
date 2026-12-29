@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="SurveyApp.Core/SurveyApp.Core.csproj" Id="896a8491-c035-4203-8155-8c4bed240483" />
+  <Project Path="SurveyApp.Data/SurveyApp.Data.csproj" Id="2d7e608b-bdab-4f84-b921-500239b8ff89" />
+  <Project Path="SurveyApp.Entity/SurveyApp.Entity.csproj" Id="f6e4b30f-f21a-413a-a3a7-b82fb8806cb9" />
+  <Project Path="SurveyApp.Service/SurveyApp.Service.csproj" Id="ba5568ea-5ba5-42a6-83ed-e217e0b2aed9" />
+  <Project Path="SurveyApp.Web/SurveyApp.Web.csproj" />
+</Solution>

@@ -1,0 +1,30 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using Microsoft.EntityFrameworkCore;
+using SurveyApp.Entity.Entities;
+
+namespace SurveyApp.Data.Context
+{
+    public class AppDbContext : DbContext
+    {
+        protected AppDbContext()
+        {
+        }
+
+        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
+        {
+        }
+
+        public DbSet<Survey> Surveys { get; set; }
+        public DbSet<Answer> Answers { get; set; }
+        public DbSet<Category> Categories { get; set; }
+        public DbSet<Department> Department { get; set; }
+        public DbSet<Image> Images { get; set; }
+        public DbSet<Question> Question { get; set; }
+        public DbSet<QuestionOption> QuestionOption { get; set; }
+        public DbSet<SurveyDepartment> SurveyDepartment { get; set; }
+        public DbSet<SurveyQuestion> SurveyQuestion { get; set; }
+        public DbSet<SurveyResponse> SurveyResponse { get; set; }
+    }
+}
