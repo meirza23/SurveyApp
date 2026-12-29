@@ -13,6 +13,6 @@ namespace SurveyApp.Entity.Entities
         public Question Question { get; set; }
         public int OrderNo { get; set; }
         public bool IsRequired { get; set; }
-        public int MaxSelection { get; set; }
+        public int? MaxSelection { get; set; }
     }
 }
