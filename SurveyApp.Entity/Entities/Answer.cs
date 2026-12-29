@@ -13,6 +13,6 @@ namespace SurveyApp.Entity.Entities
         public Question Question { get; set; }
         public string? Value { get; set; }
         public Guid? QuestionOptionId { get; set; }
-        public QuestionOption QuestionOption { get; set; }
+        public QuestionOption? QuestionOption { get; set; }
     }
 }
