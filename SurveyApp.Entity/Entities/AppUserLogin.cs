@@ -1,10 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Microsoft.AspNetCore.Identity;
 
 namespace SurveyApp.Entity.Entities
 {
-    internal class AppUserLogin
+    public class AppUserLogin : IdentityUserLogin<Guid>
     {
     }
 }

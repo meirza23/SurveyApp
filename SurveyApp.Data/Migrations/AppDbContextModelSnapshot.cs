@@ -266,11 +266,11 @@ namespace SurveyApp.Data.Migrations
                     b.Property<DateTime?>("ModifiedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Options")
+                    b.Property<string>("Option")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid?>("QuestionId")
+                    b.Property<Guid>("QuestionId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
@@ -309,10 +309,16 @@ namespace SurveyApp.Data.Migrations
                     b.Property<DateTime>("FinishDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid?>("ImageId")
+                    b.Property<Guid>("ImageId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsTemplate")
                         .HasColumnType("bit");
 
                     b.Property<string>("ModifiedBy")
@@ -330,12 +336,6 @@ namespace SurveyApp.Data.Migrations
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("isArchived")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("isTemplate")
-                        .HasColumnType("bit");
 
                     b.HasKey("Id");
 
@@ -414,7 +414,7 @@ namespace SurveyApp.Data.Migrations
                     b.Property<bool>("IsRequired")
                         .HasColumnType("bit");
 
-                    b.Property<int>("MaxSelection")
+                    b.Property<int?>("MaxSelection")
                         .HasColumnType("int");
 
                     b.Property<string>("ModifiedBy")
@@ -505,7 +505,9 @@ namespace SurveyApp.Data.Migrations
                 {
                     b.HasOne("SurveyApp.Entity.Entities.Question", "Question")
                         .WithMany()
-                        .HasForeignKey("QuestionId");
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Question");
                 });
@@ -520,7 +522,9 @@ namespace SurveyApp.Data.Migrations
 
                     b.HasOne("SurveyApp.Entity.Entities.Image", "Image")
                         .WithMany()
-                        .HasForeignKey("ImageId");
+                        .HasForeignKey("ImageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Category");
 

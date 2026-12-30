@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\SurveyApp.Data\SurveyApp.Data.csproj" />
+    <ProjectReference Include="..\SurveyApp.Service\SurveyApp.Service.csproj" />
   </ItemGroup>
 
 </Project>
