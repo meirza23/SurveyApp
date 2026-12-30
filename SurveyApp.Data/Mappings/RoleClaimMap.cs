@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using SurveyApp.Entity.Entities;
 
-namespace YoutubeBlog.Data.Mappings
+namespace SurveyApp.Data.Mappings
 {
     public class RoleClaimMap : IEntityTypeConfiguration<AppRoleClaim>
 	{

@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using SurveyApp.Entity.Entities;
 
-namespace YoutubeBlog.Data.Mappings
+namespace SurveyApp.Data.Mappings
 {
     public class UserClaimMap : IEntityTypeConfiguration<AppUserClaim>
     {

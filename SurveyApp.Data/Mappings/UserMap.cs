@@ -1,46 +1,45 @@
-﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using SurveyApp.Entity.Entities;
 
-namespace YoutubeBlog.Data.Mappings
+namespace SurveyApp.Data.Mappings
 {
     public class UserMap : IEntityTypeConfiguration<AppUser>
     {
-		public async Task Configure(EntityTypeBuilder<AppUser> builder)
-		{
-			builder.HasKey(u => u.Id);
+        public void Configure(EntityTypeBuilder<AppUser> builder)
+        {
+            builder.HasKey(u => u.Id);
 
-			// Indexes for "normalized" username and email, to allow efficient lookups
-			builder.HasIndex(u => u.NormalizedUserName).HasName("UserNameIndex").IsUnique();
-			builder.HasIndex(u => u.NormalizedEmail).HasName("EmailIndex");
+            // Indexes for "normalized" username and email, to allow efficient lookups
+            builder.HasIndex(u => u.NormalizedUserName).HasName("UserNameIndex").IsUnique();
+            builder.HasIndex(u => u.NormalizedEmail).HasName("EmailIndex");
 
-			// Maps to the AspNetUsers tabuilderle
-			builder.ToTable("AspNetUsers");
+            // Maps to the AspNetUsers tabuilderle
+            builder.ToTable("AspNetUsers");
 
-			// A concurrency token for use with the optimistic concurrency checking
-			builder.Property(u => u.ConcurrencyStamp).IsConcurrencyToken();
+            // A concurrency token for use with the optimistic concurrency checking
+            builder.Property(u => u.ConcurrencyStamp).IsConcurrencyToken();
 
-			// Limit the size of columns to use efficient databuilderase types
-			builder.Property(u => u.UserName).HasMaxLength(256);
-			builder.Property(u => u.NormalizedUserName).HasMaxLength(256);
-			builder.Property(u => u.Email).HasMaxLength(256);
-			builder.Property(u => u.NormalizedEmail).HasMaxLength(256);
+            // Limit the size of columns to use efficient databuilderase types
+            builder.Property(u => u.UserName).HasMaxLength(256);
+            builder.Property(u => u.NormalizedUserName).HasMaxLength(256);
+            builder.Property(u => u.Email).HasMaxLength(256);
+            builder.Property(u => u.NormalizedEmail).HasMaxLength(256);
 
-			// The relationships builderetween User and other entity types
-			// Note that these relationships are configured with no navigation properties
+            // The relationships builderetween User and other entity types
+            // Note that these relationships are configured with no navigation properties
 
-			// Each User can have many UserClaims
-			builder.HasMany<AppUserClaim>().WithOne().HasForeignKey(uc => uc.UserId).IsRequired();
+            // Each User can have many UserClaims
+            builder.HasMany<AppUserClaim>().WithOne().HasForeignKey(uc => uc.UserId).IsRequired();
 
-			// Each User can have many UserLogins
-			builder.HasMany<AppUserLogin>().WithOne().HasForeignKey(ul => ul.UserId).IsRequired();
+            // Each User can have many UserLogins
+            builder.HasMany<AppUserLogin>().WithOne().HasForeignKey(ul => ul.UserId).IsRequired();
 
-			// Each User can have many UserTokens
-			builder.HasMany<AppUserToken>().WithOne().HasForeignKey(ut => ut.UserId).IsRequired();
+            // Each User can have many UserTokens
+            builder.HasMany<AppUserToken>().WithOne().HasForeignKey(ut => ut.UserId).IsRequired();
 
-			// Each User can have many entries in the UserRole join tabuilderle
-			builder.HasMany<AppUserRole>().WithOne().HasForeignKey(ur => ur.UserId).IsRequired();
+            // Each User can have many entries in the UserRole join tabuilderle
+            builder.HasMany<AppUserRole>().WithOne().HasForeignKey(ur => ur.UserId).IsRequired();
 
             var admin = new AppUser
             {
@@ -57,17 +56,9 @@ namespace YoutubeBlog.Data.Mappings
                 SecurityStamp = "F709B724-72BF-45E8-B2F4-EC24CEB0CEE4",
                 ConcurrencyStamp = "0E12840D-10A9-4564-96AF-9EBA937DFF89",
                 PasswordHash = "AQAAAAIAAYagAAAAENAHmm4gqBMDNraVIprzM5GvQ74SC3r4QtzTL+Dv+0V3zOQ9rqSmNs6djCUrCd0gHw==",
-                ImageId = Guid.Parse("35E32589-7554-43A3-9E82-C54FD2C642A0")
+                ImageId = Guid.Parse("35E32589-7554-43A3-9E82-C54FD2C642A0"),
+                DepartmentId = Guid.Parse("8A8097A2-B8B3-4000-96FA-34ACF0142BBC")
             };
-
-            var password = "Admin1";
-            
-
         }
-
-        /*private string HashPassword(AppUser user, string password)
-        {
-            return new PasswordHasher<AppUser>().HashPassword(user, password);
-        }*/
     }
 }

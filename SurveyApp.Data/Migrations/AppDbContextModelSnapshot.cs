@@ -117,7 +117,7 @@ namespace SurveyApp.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Categories");
+                    b.ToTable("Categories", (string)null);
                 });
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.Department", b =>
@@ -154,7 +154,7 @@ namespace SurveyApp.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Department");
+                    b.ToTable("Department", (string)null);
                 });
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.Image", b =>
@@ -195,7 +195,7 @@ namespace SurveyApp.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Images");
+                    b.ToTable("Images", (string)null);
                 });
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.Question", b =>
@@ -235,7 +235,7 @@ namespace SurveyApp.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Question");
+                    b.ToTable("Question", (string)null);
                 });
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.QuestionOption", b =>
@@ -277,7 +277,7 @@ namespace SurveyApp.Data.Migrations
 
                     b.HasIndex("QuestionId");
 
-                    b.ToTable("QuestionOption");
+                    b.ToTable("QuestionOption", (string)null);
                 });
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.Survey", b =>
@@ -343,7 +343,7 @@ namespace SurveyApp.Data.Migrations
 
                     b.HasIndex("ImageId");
 
-                    b.ToTable("Surveys");
+                    b.ToTable("Surveys", (string)null);
                 });
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.SurveyDepartment", b =>
@@ -386,7 +386,7 @@ namespace SurveyApp.Data.Migrations
 
                     b.HasIndex("SurveyId");
 
-                    b.ToTable("SurveyDepartment");
+                    b.ToTable("SurveyDepartment", (string)null);
                 });
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.SurveyQuestion", b =>
@@ -438,7 +438,7 @@ namespace SurveyApp.Data.Migrations
 
                     b.HasIndex("SurveyId");
 
-                    b.ToTable("SurveyQuestion");
+                    b.ToTable("SurveyQuestion", (string)null);
                 });
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.SurveyResponse", b =>
@@ -479,7 +479,7 @@ namespace SurveyApp.Data.Migrations
 
                     b.HasIndex("SurveyId");
 
-                    b.ToTable("SurveyResponse");
+                    b.ToTable("SurveyResponse", (string)null);
                 });
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.Answer", b =>

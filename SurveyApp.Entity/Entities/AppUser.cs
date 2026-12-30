@@ -12,6 +12,8 @@ namespace SurveyApp.Entity.Entities
         public bool IsActive { get; set; }
         public Guid? ImageId { get; set; }
         public Image Image { get; set; }
+        public Guid DepartmentId { get; set; }
+        public Department Department { get; set; }
         public ICollection<Survey> Surveys { get; set; }
     }
 }

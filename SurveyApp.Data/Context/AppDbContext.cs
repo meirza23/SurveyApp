@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Reflection;
 using System.Text;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using SurveyApp.Entity.Entities;
@@ -43,6 +44,8 @@ namespace SurveyApp.Data.Context
                 b.ComplexProperty(p => p.Value, cp => cp.ToJson("value"));
             });
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+
+            
         }
     }
 }

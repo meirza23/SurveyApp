@@ -12,7 +12,9 @@ namespace SurveyApp.Entity.Entities
         public Survey Survey { get; set; }
         public Guid QuestionId { get; set; }
         public Question Question { get; set; }
-        public AnswerOption Value { get; set; } 
+        public AnswerOption Value { get; set; }
+        public Guid UserId { get; set; }
+        public AppUser User { get; set; }
     }
 
     public class AnswerOption
