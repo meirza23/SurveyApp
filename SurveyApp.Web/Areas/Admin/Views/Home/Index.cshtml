@@ -1,0 +1,10 @@
+﻿@model List<SurveyDto>
+<h1>Şuanda Admin Area İçerisindesin.</h1>
+@foreach(var survey in Model)
+{
+	<h1>@survey.Title</h1>
+	<h2>@survey.Description</h2>
+	<h3>Durum: @survey.State</h3>
+	<h4>Başlangıç Tarihi: @survey.StartDate</h4>
+	<h4>Bitiş Tarihi: @survey.FinishDate</h4>
+}

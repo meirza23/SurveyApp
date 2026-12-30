@@ -7,7 +7,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="17.0.0" />
     <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SurveyApp.Data\SurveyApp.Data.csproj" />
+    <ProjectReference Include="..\SurveyApp.Entity\SurveyApp.Entity.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,0 +1,567 @@
+/* Stand Blog şablonuna ek düzeltmeler. Şablonun kendi CSS'inden SONRA yüklenmeli. */
+
+/* Header ile ilk yazı arasındaki boşluk */
+section.blog-posts {
+    padding-top: 60px;
+}
+
+/* Bütün kart resimleri aynı yükseklikte, ezilmeden */
+.blog-posts .blog-post .blog-thumb img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Yazar, tarih, okunma: şablondaki gibi gri, ikonlar turuncu */
+.blog-posts .blog-post ul.post-info li {
+    font-size: 14px;
+    color: #aaa;
+}
+
+    .blog-posts .blog-post ul.post-info li i {
+        color: #f48840;
+    }
+
+/* Boşluksuz uzun metin karttan taşmasın */
+.blog-posts .blog-post .down-content h4,
+.blog-posts .blog-post .down-content p {
+    overflow-wrap: anywhere;
+}
+
+/* Sayfa numaraları: Bootstrap mavisi yerine şablonun turuncusu */
+.blog-posts .pagination .page-link {
+    color: #20232e;
+    border-color: #eee;
+    padding: 10px 16px;
+    font-size: 14px;
+}
+
+    .blog-posts .pagination .page-link:hover {
+        color: #f48840;
+        background-color: #fff;
+    }
+
+    .blog-posts .pagination .page-link:focus {
+        box-shadow: 0 0 0 3px rgba(244, 136, 64, .25);
+    }
+
+.blog-posts .pagination .page-item.active .page-link {
+    color: #fff;
+    background-color: #f48840;
+    border-color: #f48840;
+}
+
+/* Detay sayfası: daha büyük resim, daha rahat okuma */
+.blog-posts .post-detail .blog-thumb img {
+    height: 440px;
+}
+
+.blog-posts .post-detail .down-content h4 {
+    font-size: 30px;
+    line-height: 1.3;
+}
+
+.blog-posts .post-detail .down-content p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #444;
+}
+
+/* Telefon */
+@media (max-width: 767px) {
+    .blog-posts .blog-post .blog-thumb img,
+    .blog-posts .post-detail .blog-thumb img {
+        height: 220px;
+    }
+
+    .blog-posts .post-detail .down-content h4 {
+        font-size: 24px;
+    }
+}
+
+/* Editörden gelen makale içeriği (detay sayfası) */
+.blog-posts .post-detail .down-content .article-content {
+    margin: 20px 0;
+    padding: 24px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    color: #444;
+    font-size: 16px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+    /* Şablon her <p>'ye çizgi ve boşluk veriyor, içerikte kaldır */
+    .blog-posts .post-detail .down-content .article-content p {
+        margin: 0 0 14px;
+        padding: 0;
+        border: 0;
+        font-size: inherit;
+        line-height: inherit;
+        color: inherit;
+    }
+
+    .blog-posts .post-detail .down-content .article-content h1 {
+        font-size: 28px;
+        margin: 24px 0 12px;
+    }
+
+    .blog-posts .post-detail .down-content .article-content h2 {
+        font-size: 24px;
+        margin: 22px 0 10px;
+    }
+
+    .blog-posts .post-detail .down-content .article-content h3 {
+        font-size: 20px;
+        margin: 20px 0 10px;
+    }
+
+    .blog-posts .post-detail .down-content .article-content h4 {
+        font-size: 18px;
+        margin: 18px 0 8px;
+    }
+
+    .blog-posts .post-detail .down-content .article-content ul,
+    .blog-posts .post-detail .down-content .article-content ol {
+        margin: 0 0 16px;
+        padding-left: 26px;
+    }
+
+    .blog-posts .post-detail .down-content .article-content ul {
+        list-style: disc;
+    }
+
+    .blog-posts .post-detail .down-content .article-content ol {
+        list-style: decimal;
+    }
+
+    .blog-posts .post-detail .down-content .article-content li {
+        display: list-item;
+    }
+
+    .blog-posts .post-detail .down-content .article-content a {
+        color: #f48840;
+        text-decoration: underline;
+    }
+
+    .blog-posts .post-detail .down-content .article-content blockquote {
+        margin: 16px 0;
+        padding: 8px 16px;
+        border-left: 3px solid #f48840;
+        color: #666;
+    }
+
+/* Yorumlar */
+.comments-box {
+    margin-top: 30px;
+    padding: 40px;
+    border: 1px solid #eee;
+    background: #fff;
+}
+
+.comments-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+    .comments-head h4 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 700;
+        color: #20232e;
+    }
+
+.comments-count {
+    padding: 2px 10px;
+    border-radius: 12px;
+    background: #fdeee3;
+    color: #b8560f;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.comment-notice {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border-left: 3px solid #f48840;
+    background: #fdf5ef;
+    color: #444;
+    font-size: 14px;
+}
+
+.comment-form {
+    margin-bottom: 12px;
+}
+
+    .comment-form textarea {
+        display: block;
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid #ddd;
+        border-radius: 0;
+        font-size: 15px;
+        line-height: 1.6;
+        color: #333;
+        resize: vertical;
+    }
+
+        .comment-form textarea:focus {
+            outline: none;
+            border-color: #f48840;
+            box-shadow: 0 0 0 3px rgba(244, 136, 64, .15);
+        }
+
+.comment-form-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+    .comment-form-foot small {
+        color: #888;
+    }
+
+.comment-form button {
+    padding: 11px 24px;
+    border: 0;
+    background: #f48840;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+    .comment-form button:hover {
+        background: #d9722c;
+    }
+
+    .comment-form button:focus-visible {
+        outline: 2px solid #20232e;
+        outline-offset: 2px;
+    }
+
+.comments-empty {
+    margin: 24px 0 0;
+    color: #888;
+    font-size: 15px;
+}
+
+.comment-item {
+    display: flex;
+    gap: 16px;
+    padding: 22px 0;
+    border-top: 1px solid #eee;
+}
+
+    .comment-item:last-child {
+        padding-bottom: 0;
+    }
+
+.comment-avatar {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #20232e;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.comment-body {
+    min-width: 0;
+    flex: 1;
+}
+
+    .comment-body strong {
+        font-size: 15px;
+        color: #20232e;
+    }
+
+    .comment-body span {
+        margin-left: 8px;
+        font-size: 13px;
+        color: #888;
+    }
+
+    .comment-body p {
+        margin: 6px 0 0;
+        font-size: 15px;
+        line-height: 1.7;
+        color: #444;
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+    }
+
+@media (max-width: 767px) {
+    .comments-box {
+        padding: 24px 18px;
+    }
+
+    .comment-body span {
+        display: block;
+        margin-left: 0;
+    }
+}
+
+/* ===== Üst menü ===== */
+header .navbar .navbar-nav .nav-link.nav-icon {
+    padding: 6px 10px;
+    font-size: 18px;
+    line-height: 1;
+    color: #7a7a7a;
+}
+
+    header .navbar .navbar-nav .nav-link.nav-icon:hover {
+        color: #f48840;
+    }
+
+header .navbar .navbar-nav .nav-link.nav-login {
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #20232e;
+}
+
+    header .navbar .navbar-nav .nav-link.nav-login:hover {
+        color: #f48840;
+    }
+
+header .navbar .navbar-nav .nav-link.nav-cta {
+    display: inline-block;
+    padding: 9px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #fff;
+    background-color: #f48840;
+    border-radius: 6px;
+    transition: background-color .2s;
+}
+
+    header .navbar .navbar-nav .nav-link.nav-cta:hover {
+        color: #fff;
+        background-color: #d9702a;
+    }
+
+@media (min-width: 992px) {
+    .nav-auth-first {
+        margin-left: 14px;
+        padding-left: 14px;
+        border-left: 1px solid #e3e3e3;
+    }
+}
+
+/* ===== Footer ===== */
+footer .footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+}
+
+    footer .footer-social a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+        color: #fff;
+        background-color: rgba(255, 255, 255, .12);
+        border-radius: 50%;
+        transition: background-color .2s;
+    }
+
+        footer .footer-social a:hover {
+            color: #fff;
+            background-color: #f48840;
+        }
+
+/* ===== Yan menü ===== */
+.sidebar .sidebar-item.recent-posts,
+.sidebar .sidebar-item.categories {
+    margin-top: 30px;
+    padding: 28px;
+    border: 1px solid #eee;
+    background-color: #fff;
+}
+
+.sidebar .sidebar-item .sidebar-heading h2 {
+    position: relative;
+    margin: 0 0 8px;
+    padding: 0 0 14px;
+    font-size: 17px;
+    border-bottom: 1px solid #eee;
+}
+
+    .sidebar .sidebar-item .sidebar-heading h2::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        width: 40px;
+        height: 2px;
+        background-color: #f48840;
+    }
+
+.sidebar .sidebar-item .content {
+    margin: 0;
+    padding: 0;
+}
+
+/* Arama */
+.sidebar .sidebar-item.search input.searchText {
+    padding-right: 44px;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23f48840' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M12.5 12.5 17 17'/%3E%3C/svg%3E") no-repeat right 16px center;
+}
+
+    .sidebar .sidebar-item.search input.searchText:focus {
+        outline: none;
+        border-color: #f48840;
+    }
+
+/* En çok okunanlar: solda sıra numarası */
+.sidebar .sidebar-item.recent-posts ul {
+    counter-reset: sira;
+}
+
+    .sidebar .sidebar-item.recent-posts ul li {
+        counter-increment: sira;
+        position: relative;
+        display: block;
+        margin: 0;
+        padding: 16px 0 16px 40px;
+        border-bottom: 1px solid #eee;
+    }
+
+        .sidebar .sidebar-item.recent-posts ul li::before {
+            content: counter(sira);
+            position: absolute;
+            left: 0;
+            top: 14px;
+            font-size: 26px;
+            font-weight: 900;
+            line-height: 1;
+            color: #f48840;
+        }
+
+        .sidebar .sidebar-item.recent-posts ul li h5 {
+            margin: 0 0 6px;
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.45;
+            transition: color .2s;
+        }
+
+        .sidebar .sidebar-item.recent-posts ul li a:hover h5 {
+            color: #f48840;
+        }
+
+        .sidebar .sidebar-item.recent-posts ul li span {
+            font-size: 13px;
+            color: #888;
+        }
+
+/* Kategoriler */
+.sidebar .sidebar-item.categories ul li {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid #eee;
+}
+
+    .sidebar .sidebar-item.categories ul li a {
+        display: flex;
+        justify-content: space-between;
+        padding: 13px 0;
+        font-size: 15px;
+        font-weight: 500;
+        color: #20232e;
+        transition: color .2s, padding-left .2s;
+    }
+
+        .sidebar .sidebar-item.categories ul li a::after {
+            content: "\203A";
+            font-size: 18px;
+            line-height: 1;
+            color: #bbb;
+        }
+
+        .sidebar .sidebar-item.categories ul li a:hover {
+            padding-left: 6px;
+            color: #f48840;
+        }
+
+    .sidebar .sidebar-item.recent-posts ul li:last-child,
+    .sidebar .sidebar-item.categories ul li:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
+
+/* Menü ve footer: büyük harf çevirmesini kapat, ikonları yaklaştır */
+header .navbar .navbar-nav .nav-item {
+    margin: 0;
+}
+
+header .navbar .navbar-nav .nav-link.nav-login,
+header .navbar .navbar-nav .nav-link.nav-cta,
+footer .copyright-text p,
+footer .copyright-text p a {
+    text-transform: none;
+}
+
+/* Favori yazar butonu */
+.post-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+    .post-head h4 {
+        flex: 1;
+        min-width: 0;
+    }
+
+.fav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid #eee;
+    border-radius: 50%;
+    background: #fff;
+    color: #f48840;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+    .fav-btn:hover, .fav-btn.active {
+        background: #f48840;
+        color: #fff;
+    }
+
+.blog-posts .blog-post ul.post-info li a {
+    color: inherit;
+}
+
+    .blog-posts .blog-post ul.post-info li a:hover {
+        color: #f48840;
+    }

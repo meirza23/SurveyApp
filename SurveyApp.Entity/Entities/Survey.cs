@@ -16,8 +16,8 @@ namespace SurveyApp.Entity.Entities
         public Category Category { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime FinishDate { get; set; }
-        public bool IsArchived { get; set; }
-        public bool IsTemplate { get; set; }
+        public bool IsArchived { get; set; } = false;
+        public bool IsTemplate { get; set; } = false;
         public ICollection<SurveyQuestion> SurveyQuestions { get; set; }
         public ICollection<SurveyDepartment> SurveyDepartments { get; set; }
         public ICollection<SurveyResponse> SurveyResponses { get; set; }

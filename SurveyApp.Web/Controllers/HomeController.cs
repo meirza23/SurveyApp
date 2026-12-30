@@ -1,14 +1,25 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using SurveyApp.Service.Services.Abstractions;
 using SurveyApp.Web.Models;
 
 namespace SurveyApp.Web.Controllers
 {
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly ILogger<HomeController> logger;
+        private readonly ISurveyService surveyService;
+
+        public HomeController(ILogger<HomeController> logger,ISurveyService surveyService)
+                {
+            this.logger = logger;
+            this.surveyService = surveyService;
+        }
+
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var surveys = await surveyService.GetAllSurveysAsync();
+            return View(surveys);
         }
 
         public IActionResult Privacy()

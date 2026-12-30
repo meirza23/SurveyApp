@@ -260,7 +260,7 @@ namespace SurveyApp.Data.Migrations
                             EmailConfirmed = true,
                             FirstName = "Mirza",
                             ImageId = new Guid("35e32589-7554-43a3-9e82-c54fd2c642a0"),
-                            IsActive = false,
+                            IsActive = true,
                             LastName = "Topal",
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@EXAMPLE.COM",
@@ -399,6 +399,16 @@ namespace SurveyApp.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("2b8ef7ad-b259-4540-8b00-70a6771afd47"),
+                            CategoryName = "Eğitim",
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 12, 30, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false
+                        });
                 });
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.Department", b =>
@@ -651,6 +661,24 @@ namespace SurveyApp.Data.Migrations
                     b.HasIndex("ImageId");
 
                     b.ToTable("Surveys");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("6d0f2926-c908-406e-9599-a3142f11315c"),
+                            CategoryId = new Guid("2b8ef7ad-b259-4540-8b00-70a6771afd47"),
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 12, 30, 13, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Bu anket işe yeni başlamış kişiler için hazırlanmıştır.",
+                            FinishDate = new DateTime(2027, 1, 30, 13, 55, 0, 0, DateTimeKind.Unspecified),
+                            ImageId = new Guid("35e32589-7554-43a3-9e82-c54fd2c642a0"),
+                            IsArchived = false,
+                            IsDeleted = false,
+                            IsTemplate = false,
+                            StartDate = new DateTime(2026, 12, 30, 13, 55, 0, 0, DateTimeKind.Unspecified),
+                            State = 2,
+                            Title = "İşe Yeni Başlama Anketi"
+                        });
                 });
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.SurveyDepartment", b =>
@@ -833,11 +861,11 @@ namespace SurveyApp.Data.Migrations
             modelBuilder.Entity("SurveyApp.Entity.Entities.AppUser", b =>
                 {
                     b.HasOne("SurveyApp.Entity.Entities.Department", "Department")
-                        .WithMany("Users")
+                        .WithMany()
                         .HasForeignKey("DepartmentId");
 
                     b.HasOne("SurveyApp.Entity.Entities.Image", "Image")
-                        .WithMany("Users")
+                        .WithMany()
                         .HasForeignKey("ImageId");
 
                     b.Navigation("Department");
@@ -890,7 +918,7 @@ namespace SurveyApp.Data.Migrations
             modelBuilder.Entity("SurveyApp.Entity.Entities.QuestionOption", b =>
                 {
                     b.HasOne("SurveyApp.Entity.Entities.Question", "Question")
-                        .WithMany()
+                        .WithMany("QuestionOptions")
                         .HasForeignKey("QuestionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -930,7 +958,7 @@ namespace SurveyApp.Data.Migrations
                         .IsRequired();
 
                     b.HasOne("SurveyApp.Entity.Entities.Survey", "Survey")
-                        .WithMany()
+                        .WithMany("SurveyDepartments")
                         .HasForeignKey("SurveyId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -949,7 +977,7 @@ namespace SurveyApp.Data.Migrations
                         .IsRequired();
 
                     b.HasOne("SurveyApp.Entity.Entities.Survey", "Survey")
-                        .WithMany()
+                        .WithMany("SurveyQuestions")
                         .HasForeignKey("SurveyId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -962,7 +990,7 @@ namespace SurveyApp.Data.Migrations
             modelBuilder.Entity("SurveyApp.Entity.Entities.SurveyResponse", b =>
                 {
                     b.HasOne("SurveyApp.Entity.Entities.Survey", "Survey")
-                        .WithMany()
+                        .WithMany("SurveyResponses")
                         .HasForeignKey("SurveyId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -983,14 +1011,18 @@ namespace SurveyApp.Data.Migrations
                     b.Navigation("Surveys");
                 });
 
-            modelBuilder.Entity("SurveyApp.Entity.Entities.Department", b =>
+            modelBuilder.Entity("SurveyApp.Entity.Entities.Question", b =>
                 {
-                    b.Navigation("Users");
+                    b.Navigation("QuestionOptions");
                 });
 
-            modelBuilder.Entity("SurveyApp.Entity.Entities.Image", b =>
+            modelBuilder.Entity("SurveyApp.Entity.Entities.Survey", b =>
                 {
-                    b.Navigation("Users");
+                    b.Navigation("SurveyDepartments");
+
+                    b.Navigation("SurveyQuestions");
+
+                    b.Navigation("SurveyResponses");
                 });
 #pragma warning restore 612, 618
         }
