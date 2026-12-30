@@ -11,8 +11,14 @@ namespace SurveyApp.Entity.Entities
         public Survey Survey { get; set; }
         public Guid QuestionId { get; set; }
         public Question Question { get; set; }
-        public string? Value { get; set; }
-        public Guid? QuestionOptionId { get; set; }
-        public QuestionOption? QuestionOption { get; set; }
+        public AnswerOption Value { get; set; } 
+    }
+
+    public class AnswerOption
+    {
+        public List<Guid>? OptionIds { get; set; }
+        public string? Text { get; set; }
+        public int? Rating { get; set; }
+        public DateTime? Date { get; set; }
     }
 }
