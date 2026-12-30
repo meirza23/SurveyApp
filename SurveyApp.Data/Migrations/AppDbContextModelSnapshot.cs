@@ -57,6 +57,9 @@ namespace SurveyApp.Data.Migrations
                     b.Property<Guid>("SurveyId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.ComplexProperty(typeof(Dictionary<string, object>), "Value", "SurveyApp.Entity.Entities.Answer.Value#AnswerOption", b1 =>
                         {
                             b1.IsRequired();
@@ -80,7 +83,285 @@ namespace SurveyApp.Data.Migrations
 
                     b.HasIndex("SurveyId");
 
+                    b.HasIndex("UserId");
+
                     b.ToTable("Answer", (string)null);
+                });
+
+            modelBuilder.Entity("SurveyApp.Entity.Entities.AppRole", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedName")
+                        .IsUnique()
+                        .HasDatabaseName("RoleNameIndex")
+                        .HasFilter("[NormalizedName] IS NOT NULL");
+
+                    b.ToTable("AspNetRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("38ab9649-1ef0-41c6-a94d-3c3dcaa0dfeb"),
+                            ConcurrencyStamp = "D46700BC-DA25-4E80-AD70-3E9871EAEF04",
+                            Name = "Admin",
+                            NormalizedName = "ADMIN"
+                        },
+                        new
+                        {
+                            Id = new Guid("a8155af2-5444-4ea7-ae1d-ef1728cbe192"),
+                            ConcurrencyStamp = "B5A3E152-3A06-4899-8E2A-58E638FDCA50",
+                            Name = "SurveyMNGR",
+                            NormalizedName = "SURVEYMNGR"
+                        },
+                        new
+                        {
+                            Id = new Guid("4eea288e-b966-4f8e-a72a-df04c9686312"),
+                            ConcurrencyStamp = "56052E30-EB37-4A85-9482-63F4649A63ED",
+                            Name = "Staff",
+                            NormalizedName = "STAFF"
+                        });
+                });
+
+            modelBuilder.Entity("SurveyApp.Entity.Entities.AppRoleClaim", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("RoleId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetRoleClaims", (string)null);
+                });
+
+            modelBuilder.Entity("SurveyApp.Entity.Entities.AppUser", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("AccessFailedCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("DepartmentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("ImageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("LockoutEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("LockoutEnd")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("NormalizedEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedUserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("PhoneNumberConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("SecurityStamp")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("TwoFactorEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("UserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DepartmentId");
+
+                    b.HasIndex("ImageId");
+
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex")
+                        .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.ToTable("AspNetUsers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("d354d866-cb1b-48c6-b9f6-5d644ba1ad63"),
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "0E12840D-10A9-4564-96AF-9EBA937DFF89",
+                            DepartmentId = new Guid("8a8097a2-b8b3-4000-96fa-34acf0142bbc"),
+                            Email = "admin@example.com",
+                            EmailConfirmed = true,
+                            FirstName = "Mirza",
+                            ImageId = new Guid("35e32589-7554-43a3-9e82-c54fd2c642a0"),
+                            IsActive = false,
+                            LastName = "Topal",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "ADMIN@EXAMPLE.COM",
+                            NormalizedUserName = "ADMIN",
+                            PasswordHash = "AQAAAAIAAYagAAAAENAHmm4gqBMDNraVIprzM5GvQ74SC3r4QtzTL+Dv+0V3zOQ9rqSmNs6djCUrCd0gHw==",
+                            PhoneNumber = "+905553334422",
+                            PhoneNumberConfirmed = true,
+                            SecurityStamp = "F709B724-72BF-45E8-B2F4-EC24CEB0CEE4",
+                            TwoFactorEnabled = false,
+                            UserName = "admin"
+                        });
+                });
+
+            modelBuilder.Entity("SurveyApp.Entity.Entities.AppUserClaim", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserClaims", (string)null);
+                });
+
+            modelBuilder.Entity("SurveyApp.Entity.Entities.AppUserLogin", b =>
+                {
+                    b.Property<string>("LoginProvider")
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<string>("ProviderKey")
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<string>("ProviderDisplayName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("LoginProvider", "ProviderKey");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserLogins", (string)null);
+                });
+
+            modelBuilder.Entity("SurveyApp.Entity.Entities.AppUserRole", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("RoleId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("UserId", "RoleId");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetUserRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = new Guid("d354d866-cb1b-48c6-b9f6-5d644ba1ad63"),
+                            RoleId = new Guid("38ab9649-1ef0-41c6-a94d-3c3dcaa0dfeb")
+                        });
+                });
+
+            modelBuilder.Entity("SurveyApp.Entity.Entities.AppUserToken", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("LoginProvider")
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<string>("Value")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("UserId", "LoginProvider", "Name");
+
+                    b.ToTable("AspNetUserTokens", (string)null);
                 });
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.Category", b =>
@@ -117,7 +398,7 @@ namespace SurveyApp.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Categories", (string)null);
+                    b.ToTable("Categories");
                 });
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.Department", b =>
@@ -154,7 +435,17 @@ namespace SurveyApp.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Department", (string)null);
+                    b.ToTable("Department");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("8a8097a2-b8b3-4000-96fa-34acf0142bbc"),
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            Name = "İnsan Kaynakları"
+                        });
                 });
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.Image", b =>
@@ -195,7 +486,18 @@ namespace SurveyApp.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Images", (string)null);
+                    b.ToTable("Images");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("35e32589-7554-43a3-9e82-c54fd2c642a0"),
+                            CreatedBy = "Ressam",
+                            CreatedDate = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FileName = "images/test1",
+                            FileType = "jpg",
+                            IsDeleted = false
+                        });
                 });
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.Question", b =>
@@ -235,7 +537,7 @@ namespace SurveyApp.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Question", (string)null);
+                    b.ToTable("Question");
                 });
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.QuestionOption", b =>
@@ -277,13 +579,16 @@ namespace SurveyApp.Data.Migrations
 
                     b.HasIndex("QuestionId");
 
-                    b.ToTable("QuestionOption", (string)null);
+                    b.ToTable("QuestionOption");
                 });
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.Survey", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("AppUserId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("CategoryId")
@@ -339,11 +644,13 @@ namespace SurveyApp.Data.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AppUserId");
+
                     b.HasIndex("CategoryId");
 
                     b.HasIndex("ImageId");
 
-                    b.ToTable("Surveys", (string)null);
+                    b.ToTable("Surveys");
                 });
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.SurveyDepartment", b =>
@@ -386,7 +693,7 @@ namespace SurveyApp.Data.Migrations
 
                     b.HasIndex("SurveyId");
 
-                    b.ToTable("SurveyDepartment", (string)null);
+                    b.ToTable("SurveyDepartment");
                 });
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.SurveyQuestion", b =>
@@ -438,7 +745,7 @@ namespace SurveyApp.Data.Migrations
 
                     b.HasIndex("SurveyId");
 
-                    b.ToTable("SurveyQuestion", (string)null);
+                    b.ToTable("SurveyQuestion");
                 });
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.SurveyResponse", b =>
@@ -475,11 +782,16 @@ namespace SurveyApp.Data.Migrations
                     b.Property<Guid>("SurveyId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("SurveyId");
 
-                    b.ToTable("SurveyResponse", (string)null);
+                    b.HasIndex("UserId");
+
+                    b.ToTable("SurveyResponse");
                 });
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.Answer", b =>
@@ -496,9 +808,83 @@ namespace SurveyApp.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("SurveyApp.Entity.Entities.AppUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Question");
 
                     b.Navigation("Survey");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("SurveyApp.Entity.Entities.AppRoleClaim", b =>
+                {
+                    b.HasOne("SurveyApp.Entity.Entities.AppRole", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("SurveyApp.Entity.Entities.AppUser", b =>
+                {
+                    b.HasOne("SurveyApp.Entity.Entities.Department", "Department")
+                        .WithMany("Users")
+                        .HasForeignKey("DepartmentId");
+
+                    b.HasOne("SurveyApp.Entity.Entities.Image", "Image")
+                        .WithMany("Users")
+                        .HasForeignKey("ImageId");
+
+                    b.Navigation("Department");
+
+                    b.Navigation("Image");
+                });
+
+            modelBuilder.Entity("SurveyApp.Entity.Entities.AppUserClaim", b =>
+                {
+                    b.HasOne("SurveyApp.Entity.Entities.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("SurveyApp.Entity.Entities.AppUserLogin", b =>
+                {
+                    b.HasOne("SurveyApp.Entity.Entities.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("SurveyApp.Entity.Entities.AppUserRole", b =>
+                {
+                    b.HasOne("SurveyApp.Entity.Entities.AppRole", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SurveyApp.Entity.Entities.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("SurveyApp.Entity.Entities.AppUserToken", b =>
+                {
+                    b.HasOne("SurveyApp.Entity.Entities.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.QuestionOption", b =>
@@ -514,6 +900,10 @@ namespace SurveyApp.Data.Migrations
 
             modelBuilder.Entity("SurveyApp.Entity.Entities.Survey", b =>
                 {
+                    b.HasOne("SurveyApp.Entity.Entities.AppUser", null)
+                        .WithMany("Surveys")
+                        .HasForeignKey("AppUserId");
+
                     b.HasOne("SurveyApp.Entity.Entities.Category", "Category")
                         .WithMany()
                         .HasForeignKey("CategoryId")
@@ -577,7 +967,30 @@ namespace SurveyApp.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("SurveyApp.Entity.Entities.AppUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Survey");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("SurveyApp.Entity.Entities.AppUser", b =>
+                {
+                    b.Navigation("Surveys");
+                });
+
+            modelBuilder.Entity("SurveyApp.Entity.Entities.Department", b =>
+                {
+                    b.Navigation("Users");
+                });
+
+            modelBuilder.Entity("SurveyApp.Entity.Entities.Image", b =>
+                {
+                    b.Navigation("Users");
                 });
 #pragma warning restore 612, 618
         }

@@ -59,6 +59,8 @@ namespace SurveyApp.Data.Mappings
                 ImageId = Guid.Parse("35E32589-7554-43A3-9E82-C54FD2C642A0"),
                 DepartmentId = Guid.Parse("8A8097A2-B8B3-4000-96FA-34ACF0142BBC")
             };
+
+            builder.HasData(admin);
         }
     }
 }
