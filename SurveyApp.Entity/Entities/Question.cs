@@ -12,10 +12,10 @@ namespace SurveyApp.Entity.Entities
     }
     public enum QuestionType
     {
-        teksecim = 1,
-        coksecim = 2,
-        acikuclu = 3,
-        puanlama = 4,
-        tarih = 5
+        singlechoice = 1,
+        multiplechoice = 2,
+        openended = 3,
+        rating = 4,
+        date = 5
     }
 }
