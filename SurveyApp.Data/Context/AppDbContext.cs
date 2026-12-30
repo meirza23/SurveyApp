@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Reflection;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
 using SurveyApp.Entity.Entities;
@@ -26,5 +27,19 @@ namespace SurveyApp.Data.Context
         public DbSet<SurveyDepartment> SurveyDepartment { get; set; }
         public DbSet<SurveyQuestion> SurveyQuestion { get; set; }
         public DbSet<SurveyResponse> SurveyResponse { get; set; }
+
+        //protected override void OnModelCreating(ModelBuilder builder)
+        //{
+        //    base.OnModelCreating(builder);
+        //    builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+        //}
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Answer>(b =>
+            {
+                b.ToTable("Answer");
+                b.ComplexProperty(p => p.Value, cp => cp.ToJson("value"));
+            });
+        }
     }
 }
