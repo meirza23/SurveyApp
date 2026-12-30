@@ -53,6 +53,7 @@ namespace SurveyApp.Data.Mappings
                 PhoneNumberConfirmed = true,
                 FirstName = "Mirza",
                 LastName = "Topal",
+                IsActive = true,
                 SecurityStamp = "F709B724-72BF-45E8-B2F4-EC24CEB0CEE4",
                 ConcurrencyStamp = "0E12840D-10A9-4564-96AF-9EBA937DFF89",
                 PasswordHash = "AQAAAAIAAYagAAAAENAHmm4gqBMDNraVIprzM5GvQ74SC3r4QtzTL+Dv+0V3zOQ9rqSmNs6djCUrCd0gHw==",
