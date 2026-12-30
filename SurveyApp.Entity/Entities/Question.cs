@@ -9,6 +9,7 @@ namespace SurveyApp.Entity.Entities
     {
         public string Text { get; set; }
         public QuestionType QuestionType { get; set; }
+        public ICollection<QuestionOption> QuestionOptions { get; set; }
     }
     public enum QuestionType
     {

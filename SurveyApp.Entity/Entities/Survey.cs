@@ -18,6 +18,9 @@ namespace SurveyApp.Entity.Entities
         public DateTime FinishDate { get; set; }
         public bool IsArchived { get; set; }
         public bool IsTemplate { get; set; }
+        public ICollection<SurveyQuestion> SurveyQuestions { get; set; }
+        public ICollection<SurveyDepartment> SurveyDepartments { get; set; }
+        public ICollection<SurveyResponse> SurveyResponses { get; set; }
     }
     public enum State
     {
