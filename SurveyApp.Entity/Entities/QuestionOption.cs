@@ -7,8 +7,8 @@ namespace SurveyApp.Entity.Entities
 {
     public class QuestionOption : EntityBase
     {
-        public Guid? QuestionId { get; set; }
+        public Guid QuestionId { get; set; }
         public Question Question { get; set; }
-        public string Options { get; set; }
+        public string Option { get; set; }
     }
 }
