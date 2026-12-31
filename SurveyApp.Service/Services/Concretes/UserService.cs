@@ -89,6 +89,35 @@ namespace SurveyApp.Service.Services.Concretes
             return result.Succeeded;
         }
 
+        public async Task SendPasswordResetMailAsync(string email)
+        {
+            var user = await userManager.FindByEmailAsync(email);
+            if (user == null)
+                return;
+            var token = await userManager.GeneratePasswordResetTokenAsync(user);
+            var link = linkGenerator.GetUriByAction(
+                httpContextAccessor.HttpContext,
+                action: "ResetPassword",
+                controller: "Auth",
+                values: new { area = "Home", userId = user.Id, token = token });
+            var body = $"<p>Merhaba {WebUtility.HtmlEncode(user.FirstName)},</p>" +
+           $"<p>Şifreni sıfırlamak için <a href=\"{link}\">buraya tıkla</a>.</p>" +
+           "<p>Bu isteği sen yapmadıysan bu maili dikkate alma, şifren değişmez.</p>"; 
+            await mailService.SendAsync(email, "Şifre Sıfırlama",body);
+        }
+
+        public async Task<IdentityResult> ResetPasswordAsync(ResetPasswordDto resetPassword)
+        {
+            var user = await userManager.FindByIdAsync(resetPassword.UserId.ToString());
+
+            if(user == null)
+            {
+                return IdentityResult.Failed(new IdentityError { Description = "Link geçersiz." });
+            }
+
+            return await userManager.ResetPasswordAsync(user, resetPassword.Token, resetPassword.Password);
+        }
+
         private static IdentityResult Fail(string message)
             => IdentityResult.Failed(new IdentityError { Description = message });
     }

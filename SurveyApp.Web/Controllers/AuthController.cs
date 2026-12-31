@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using SurveyApp.Entity.DTOs.Users;
 using SurveyApp.Entity.Entities;
 using SurveyApp.Service.Extensions;
@@ -44,7 +45,7 @@ namespace SurveyApp.Web.Controllers
 
             if (result.Succeeded)
             {
-                return RedirectToAction("Index", "Home", new { Area = "Admin"});
+                return RedirectToAction("Index", "Home", new { Area = "Home"});
             }
 
             ModelState.AddModelError("", result.IsNotAllowed ? "Giriş yapmadan önce e-postanı doğrulamalısın." : "E-posta veya şifre hatalı.");
@@ -96,5 +97,51 @@ namespace SurveyApp.Web.Controllers
             return RedirectToAction("Login");
         }
 
+        [AllowAnonymous]
+        [HttpGet]
+        public IActionResult ForgotPassword() => View(new ForgotPasswordDto());
+
+        [AllowAnonymous]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ForgotPassword(ForgotPasswordDto forgotPasswordDto)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(new ForgotPasswordDto());
+            }
+
+            await userService.SendPasswordResetMailAsync(forgotPasswordDto.Email);
+
+            TempData["RegisterMessage"] = "Bu e-posta adresi kayıtlıysa şifre sıfırlama linki gönderilecektir.";
+
+            return RedirectToAction("Login");
+        }
+
+        [AllowAnonymous]
+        [HttpGet]
+        public IActionResult ResetPassword(Guid userId, string token) => View(new ResetPasswordDto { UserId = userId, Token = token });
+
+        [AllowAnonymous]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ResetPassword(ResetPasswordDto resetPasswordDto)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(resetPasswordDto);
+            }
+            var result = await userService.ResetPasswordAsync(resetPasswordDto);
+
+            if (result.Succeeded)
+            {
+                TempData["RegisterMessage"] = "Şifreniz başarılı bir şekilde değiştirilmiştir.";
+                return RedirectToAction("Login");
+            }
+
+            result.AddToIdentityModelState(ModelState);
+            return View(resetPasswordDto);
+
+        }
     }
 }

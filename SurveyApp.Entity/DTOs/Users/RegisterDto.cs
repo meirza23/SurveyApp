@@ -17,7 +17,7 @@ namespace SurveyApp.Entity.DTOs.Users
         [EmailAddress(ErrorMessage = "Geçerli bir e-posta girin.")]
         public string Email { get; set; }
 
-        public string PhoneNumber { get; set; }
+        public string? PhoneNumber { get; set; }
 
         [Required(ErrorMessage = "Şifre boş bırakılamaz.")]
         public string Password { get; set; }
