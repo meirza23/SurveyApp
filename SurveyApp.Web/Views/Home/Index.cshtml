@@ -1,1 +1,15 @@
-﻿
+﻿@model List<SurveyDto>
+
+@foreach (var survey in Model)
+{
+	<div class="card card-row" style="max-width: 540px;">
+		<img src="..." class="card-img-start" alt="...">
+		<div class="card-body">
+			<h4 class="card-title">@survey.Title</h4>
+			<p class="card-text">@survey.Description</p>
+			<p class="card-text"><small class="fg-2">Oluşturulma Tarihi: @survey.CreatedDate</small></p>
+			<p class="card-text"><small class="fg-2">Başlangıç-Bitiş Tarihi: @survey.StartDate - @survey.FinishDate</small></p>
+			<h6>@survey.State</h6>
+		</div>
+	</div>
+}

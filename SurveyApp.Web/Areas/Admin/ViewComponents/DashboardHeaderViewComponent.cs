@@ -1,0 +1,41 @@
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using SurveyApp.Entity.DTOs.Users;
+using SurveyApp.Entity.Entities;
+using SurveyApp.Service.Extensions;
+
+namespace SurveyApp.Web.Areas.Admin.ViewComponents
+{
+    public class DashboardHeaderViewComponent : ViewComponent
+    {
+        private readonly UserManager<AppUser> userManager;
+        private readonly IMapper mapper;
+
+        public DashboardHeaderViewComponent(UserManager<AppUser> userManager, IMapper mapper)
+                {
+            this.userManager = userManager;
+            this.mapper = mapper;
+        }
+
+        public async Task<IViewComponentResult> InvokeAsync()
+        {
+            var userId = UserClaimsPrincipal.GetLoggedInUserId();
+
+            var user = await userManager.Users.Include(u => u.Image)
+                .FirstOrDefaultAsync(u => u.Id == userId);
+
+            if (user is null)
+                return View(new UserDto());
+
+            var map = mapper.Map<UserDto>(user);
+
+            var roles = await userManager.GetRolesAsync(user);
+            map.Role = string.Join(", ", roles);
+            map.ImageFileName = user.Image?.FileName;
+
+            return View(map);
+        }
+    }
+}

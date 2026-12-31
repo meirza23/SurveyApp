@@ -1,13 +1,16 @@
 ﻿@model List<SurveyDto>
 <h1>Şuanda Admin Area İçerisindesin.</h1>
+
 @foreach(var survey in Model)
 {
-	<h1>@survey.Title</h1>
-	<h2>@survey.Description</h2>
-	<h3>Durum: @survey.State</h3>
-	<h4>Başlangıç Tarihi: @survey.StartDate</h4>
-	<h4>Bitiş Tarihi: @survey.FinishDate</h4>
+	<div class="card card-row" style="max-width: 540px;">
+		<img src="..." class="card-img-start" alt="...">
+		<div class="card-body">
+			<h4 class="card-title">@survey.Title</h4>
+			<p class="card-text">@survey.Description</p>
+			<p class="card-text"><small class="fg-2">Oluşturulma Tarihi: @survey.CreatedDate</small></p>
+			<p class="card-text"><small class="fg-2">Başlangıç-Bitiş Tarihi: @survey.StartDate - @survey.FinishDate</small></p>
+			<h6>@survey.State</h6>
+		</div>
+	</div>
 }
-<li class="nav-item nav-auth-first">
-	<a class="nav-link nav-cta" asp-area="Home" asp-controller="Auth" asp-action="Logout">Çıkış Yap</a>
-</li>
