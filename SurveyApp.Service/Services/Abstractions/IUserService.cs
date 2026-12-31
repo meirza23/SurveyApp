@@ -13,5 +13,7 @@ namespace SurveyApp.Service.Services.Abstractions
         Task<bool> ConfirmEmailAsync(Guid userId, string token);
         Task SendPasswordResetMailAsync(string email);
         Task<IdentityResult> ResetPasswordAsync(ResetPasswordDto resetPassword);
+        Task<UserProfileDto> GetCurrentUserProfileAsync();
+        Task<IdentityResult> UpdateCurrentUserProfileAsync(UserProfileDto userProfileDto);
     }
 }

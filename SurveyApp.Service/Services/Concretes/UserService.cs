@@ -4,10 +4,14 @@ using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc.TagHelpers;
+using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.AspNetCore.Routing;
 using SurveyApp.Data.UnitOfWorks;
 using SurveyApp.Entity.DTOs.Users;
 using SurveyApp.Entity.Entities;
+using SurveyApp.Entity.Enums;
+using SurveyApp.Service.Helpers.Images;
 using SurveyApp.Service.Services.Abstractions;
 
 namespace SurveyApp.Service.Services.Concretes
@@ -21,8 +25,10 @@ namespace SurveyApp.Service.Services.Concretes
         private readonly LinkGenerator linkGenerator;
         private readonly IHttpContextAccessor httpContextAccessor;
         private readonly IMailService mailService;
+        private readonly SignInManager<AppUser> signInManager;
+        private readonly IImageHelper imageHelper;
 
-        public UserService(IUnitOfWork unitOfWork,UserManager<AppUser> userManager, IMapper mapper, IValidator<AppUser> validator, LinkGenerator linkGenerator, IHttpContextAccessor httpContextAccessor,IMailService mailService)
+        public UserService(IUnitOfWork unitOfWork,UserManager<AppUser> userManager, IMapper mapper, IValidator<AppUser> validator, LinkGenerator linkGenerator, IHttpContextAccessor httpContextAccessor,IMailService mailService, SignInManager<AppUser> signInManager, IImageHelper imageHelper)
                 {
             this.unitOfWork = unitOfWork;
             this.userManager = userManager;
@@ -31,6 +37,8 @@ namespace SurveyApp.Service.Services.Concretes
             this.linkGenerator = linkGenerator;
             this.httpContextAccessor = httpContextAccessor;
             this.mailService = mailService;
+            this.signInManager = signInManager;
+            this.imageHelper = imageHelper;
         }
 
         public async Task<(IdentityResult identityResult, ValidationResult validationResult)> RegisterUserAsync(RegisterDto registerDto)
@@ -118,6 +126,82 @@ namespace SurveyApp.Service.Services.Concretes
             return await userManager.ResetPasswordAsync(user, resetPassword.Token, resetPassword.Password);
         }
 
+        public async Task<UserProfileDto> GetCurrentUserProfileAsync()
+        {
+            var user = await GetCurrentUserAsync();
+
+            if (user is null)
+                return null;
+
+            var map = mapper.Map<UserProfileDto>(user);
+            map.ImageFileName = await GetImageFileNameAsync(user.ImageId);
+
+            return map;
+        }
+
+        public async Task<IdentityResult> UpdateCurrentUserProfileAsync(UserProfileDto userProfileDto)
+        {
+            var user = await GetCurrentUserAsync();
+            if (user is null)
+                return Fail("Kullanıcı bulunamadı.");
+
+            var isVerified = await userManager.CheckPasswordAsync(user, userProfileDto.CurrentPassword);
+            if (!isVerified)
+                return Fail("Mevcut şifreniz hatalı");
+
+            if (!string.IsNullOrEmpty(userProfileDto.NewPassword))
+            {
+                var passResult = await userManager.ChangePasswordAsync(
+                    user, userProfileDto.CurrentPassword, userProfileDto.NewPassword);
+                if (!passResult.Succeeded)
+                    return passResult;
+            }
+
+            if (userProfileDto.Photo is not null)
+            {
+                var imageUpload = await imageHelper.Upload(
+                    $"{userProfileDto.FirstName}{userProfileDto.LastName}",
+                    userProfileDto.Photo,
+                    ImageType.User);
+
+                Image image = new(imageUpload.FullName, userProfileDto.Photo.ContentType, userProfileDto.Email);
+
+                await unitOfWork.GetRepository<Image>().AddAsync(image);
+                await unitOfWork.SaveAsync();
+
+                user.ImageId = image.Id;
+            }
+
+            user.FirstName = userProfileDto.FirstName;
+            user.LastName = userProfileDto.LastName;
+            user.PhoneNumber = userProfileDto.PhoneNumber;
+
+            var result = await userManager.UpdateAsync(user);
+
+            if (result.Succeeded)
+                await signInManager.RefreshSignInAsync(user);
+
+            return result;
+
+        }
+
+        private async Task<string?> GetImageFileNameAsync(Guid? imageId)
+        {
+            if (imageId is null)
+                return null;
+
+            var image = await unitOfWork.GetRepository<Image>().GetByGuidAsync(imageId.Value);
+            return image?.FileName;
+        }
+        private async Task<AppUser?> GetCurrentUserAsync()
+        {
+            var principal = httpContextAccessor.HttpContext?.User;
+
+            if (principal is null)
+                return null;
+
+            return await userManager.GetUserAsync(principal);
+        }
         private static IdentityResult Fail(string message)
             => IdentityResult.Failed(new IdentityError { Description = message });
     }

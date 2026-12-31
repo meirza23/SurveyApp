@@ -251,5 +251,6 @@
 
     <!-- Sayfaya özel JS -->
     @await RenderSectionAsync("Scripts", required: false)
+    @await Component.InvokeAsync("NToastNotify")
 </body>
 </html>

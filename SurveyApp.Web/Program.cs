@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using NToastNotify;
 using SurveyApp.Data.Context;
 using SurveyApp.Data.Extensions;
 using SurveyApp.Entity.Entities;
@@ -13,7 +14,16 @@ builder.Services.LoadDataLayerExtension(builder.Configuration);
 builder.Services.LoadServiceLayerExtension();
 
 // Add services to the container.
-builder.Services.AddControllersWithViews().AddRazorRuntimeCompilation();
+builder.Services.AddControllersWithViews()
+    .AddNToastNotifyToastr(new ToastrOptions()
+    {
+        PositionClass = ToastPositions.TopRight,
+        TimeOut = 3000,
+        ProgressBar = true,
+        CloseButton = true,
+        Title = "Başarılı"
+    })
+    .AddRazorRuntimeCompilation();
 builder.Services.AddDbContext<AppDbContext>(opt => opt.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddIdentity<AppUser, AppRole>(opt =>
@@ -33,20 +43,6 @@ builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailS
 
 var app = builder.Build();
 
-//using (var scope = app.Services.CreateScope())
-//{
-//    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>();
-//    var user = await userManager.FindByEmailAsync("admin@example.com");
-//    if (user != null)
-//    {
-//        var token = await userManager.GeneratePasswordResetTokenAsync(user);
-//        var resetResult = await userManager.ResetPasswordAsync(user, token, "Admin1");
-//        if (!resetResult.Succeeded)
-//        {
-//            throw new Exception(string.Join(" | ", resetResult.Errors.Select(e => e.Description)));
-//        }
-//    }
-//}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
@@ -60,6 +56,9 @@ app.UseHttpsRedirection();
 
 app.UseRouting();
 
+app.UseNToastNotify();
+
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();

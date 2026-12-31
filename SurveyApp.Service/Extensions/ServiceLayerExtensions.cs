@@ -2,6 +2,7 @@
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using SurveyApp.Service.FluentValidations;
+using SurveyApp.Service.Helpers.Images;
 using SurveyApp.Service.Services.Abstractions;
 using SurveyApp.Service.Services.Concretes;
 
@@ -15,6 +16,7 @@ namespace SurveyApp.Service.Extensions
             services.AddScoped<ISurveyService, SurveyService>();
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<IMailService, MailService>();
+            services.AddScoped<IImageHelper, ImageHelper>();
 
             services.AddAutoMapper(cfg => cfg.AddMaps(assembly));
 
