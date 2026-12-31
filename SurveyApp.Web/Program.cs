@@ -5,6 +5,7 @@ using SurveyApp.Data.Extensions;
 using SurveyApp.Entity.Entities;
 using SurveyApp.Service.Describers;
 using SurveyApp.Service.Extensions;
+using SurveyApp.Service.Helpers.Mails;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,6 +28,8 @@ builder.Services.AddIdentity<AppUser, AppRole>(opt =>
   .AddErrorDescriber<CustomIdentityErrorDescriber>()
   .AddEntityFrameworkStores<AppDbContext>()
   .AddDefaultTokenProviders();
+
+builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailSettings"));
 
 var app = builder.Build();
 
@@ -54,6 +57,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
 app.UseRouting();
 
 app.UseAuthorization();

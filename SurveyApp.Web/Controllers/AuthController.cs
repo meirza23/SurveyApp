@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using SurveyApp.Entity.DTOs.Users;
 using SurveyApp.Entity.Entities;
+using SurveyApp.Service.Extensions;
 using SurveyApp.Service.Services.Concretes;
 
 namespace SurveyApp.Web.Controllers
@@ -72,6 +73,13 @@ namespace SurveyApp.Web.Controllers
             }
             var (identityResult, validationResult) = await userService.RegisterUserAsync(registerDto);
 
+            if (identityResult.Succeeded)
+            {
+                TempData["RegisterMessage"] = "Kaydınız oluşturuldu. Giriş yapabilmek için e-postanıza gönderdiğimiz linke tıklayın.";
+                return RedirectToAction("Login");
+            }
+            validationResult.AddToModelState(ModelState);
+            identityResult.AddToIdentityModelState(ModelState);
 
             return View(registerDto);
         }
