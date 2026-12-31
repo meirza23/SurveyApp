@@ -1,5 +1,7 @@
 ﻿using System.Reflection;
+using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
+using SurveyApp.Service.FluentValidations;
 using SurveyApp.Service.Services.Abstractions;
 using SurveyApp.Service.Services.Concretes;
 
@@ -14,6 +16,8 @@ namespace SurveyApp.Service.Extensions
             services.AddScoped<IUserService, UserService>();
 
             services.AddAutoMapper(cfg => cfg.AddMaps(assembly));
+
+            services.AddValidatorsFromAssemblyContaining<UserValidator>();
 
             return services;
         }

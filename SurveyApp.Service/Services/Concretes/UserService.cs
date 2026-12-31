@@ -1,18 +1,76 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using AutoMapper;
+using FluentValidation;
+using FluentValidation.Results;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using SurveyApp.Data.UnitOfWorks;
+using SurveyApp.Entity.DTOs.Users;
+using SurveyApp.Entity.Entities;
 using SurveyApp.Service.Services.Abstractions;
+using Microsoft.AspNetCore.Routing;
 
 namespace SurveyApp.Service.Services.Concretes
 {
     public class UserService : IUserService
     {
         private readonly IUnitOfWork unitOfWork;
+        private readonly UserManager<AppUser> userManager;
+        private readonly IMapper mapper;
+        private readonly IValidator<AppUser> validator;
+        private readonly LinkGenerator linkGenerator;
+        private readonly IHttpContextAccessor httpContextAccessor;
+        private readonly IMailService mailService;
 
-        public UserService(IUnitOfWork unitOfWork)
+        public UserService(IUnitOfWork unitOfWork,UserManager<AppUser> userManager, IMapper mapper, IValidator<AppUser> validator, LinkGenerator linkGenerator, IHttpContextAccessor httpContextAccessor,IMailService mailService)
                 {
             this.unitOfWork = unitOfWork;
+            this.userManager = userManager;
+            this.mapper = mapper;
+            this.validator = validator;
+            this.linkGenerator = linkGenerator;
+            this.httpContextAccessor = httpContextAccessor;
+            this.mailService = mailService;
         }
+
+        public async Task<(IdentityResult identityResult, ValidationResult validationResult)> RegisterUserAsync(RegisterDto registerDto)
+        {
+            var user = mapper.Map<AppUser>(registerDto);
+            user.UserName = registerDto.Email;
+
+            var validation = await validator.ValidateAsync(user);
+
+            if (!validation.IsValid)
+                return (IdentityResult.Failed(), validation);
+
+            var result = await userManager.CreateAsync(user,registerDto.Password);
+
+            if (result.Succeeded)
+            {
+                await userManager.AddToRoleAsync(user, "Staff");
+
+                try
+                {
+                    await SendConfirmationMailAsync(user);
+                }
+                catch
+                {
+                    await userManager.DeleteAsync(user);
+                    return (Fail("Doğrulama maili gönderilemedi, lütfen tekrar deneyin."), validation);
+                }
+            }
+            return (result, validation);
+        }
+
+        private async Task SendConfirmationMailAsync(AppUser user)
+        {
+            var token = await userManager.GenerateEmailConfirmationTokenAsync(user);
+
+            var link = linkGenerator.GetUriByAction(
+                httpContextAccessor.HttpContext,
+                );
+        }
+
+        private static IdentityResult Fail(string message)
+            => IdentityResult.Failed(new IdentityError { Description = message });
     }
 }

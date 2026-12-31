@@ -1,6 +1,9 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using SurveyApp.Entity.DTOs.Users;
 using SurveyApp.Entity.Entities;
+using SurveyApp.Service.Services.Concretes;
 
 namespace SurveyApp.Web.Controllers
 {
@@ -8,16 +11,70 @@ namespace SurveyApp.Web.Controllers
     {
         private readonly UserManager<AppUser> userManager;
         private readonly SignInManager<AppUser> signInManager;
+        private readonly UserService userService;
 
-        public AuthController(UserManager<AppUser> userManager,SignInManager<AppUser> signInManager)
+        public AuthController(UserManager<AppUser> userManager,SignInManager<AppUser> signInManager, UserService userService)
                 {
             this.userManager = userManager;
             this.signInManager = signInManager;
+            this.userService = userService;
         }
         [HttpGet]
         public IActionResult Login()
         {
             return View();
         }
+        [AllowAnonymous]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Login(UsersLoginDto userLoginDto)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(userLoginDto);
+            }
+            var user = await userManager.FindByEmailAsync(userLoginDto.Email);
+            if (user == null)
+            {
+                ModelState.AddModelError("", "E-posta veya şifre hatalı.");
+            }
+            var result = await signInManager.PasswordSignInAsync(user,userLoginDto.Password,userLoginDto.RememberMe,lockoutOnFailure: false);
+
+            if (result.Succeeded)
+            {
+                return RedirectToAction("Index", "Home", new { Area = "Admin"});
+            }
+
+            ModelState.AddModelError("", result.IsNotAllowed ? "Giriş yapmadan önce e-postanı doğrulamalısın." : "E-posta veya şifre hatalı.");
+            return View(userLoginDto);
+        }
+
+        [Authorize]
+        [HttpGet]
+        public async Task<IActionResult> Logout()
+        {
+            await signInManager.SignOutAsync();
+            return RedirectToAction("Index", "Home");
+        }
+
+        [AllowAnonymous]
+        [HttpGet]
+        public IActionResult Register() => View(new RegisterDto());
+
+        [AllowAnonymous]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Register(RegisterDto registerDto)
+        {
+            if(!ModelState.IsValid)
+            {
+                return View(registerDto);
+            }
+            var (identityResult, validationResult) = await userService.RegisterUserAsync(registerDto);
+
+
+            return View(registerDto);
+        }
+
     }
 }
