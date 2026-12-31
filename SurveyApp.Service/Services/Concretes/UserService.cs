@@ -70,11 +70,23 @@ namespace SurveyApp.Service.Services.Concretes
                 httpContextAccessor.HttpContext,
                 action: "ConfirmEmail",
                 controller: "Auth",
-                values: new { area = "Admin", userId = user.Id, token = token}
+                values: new { area = "Home", userId = user.Id, token = token}
                 );
             var body = $"<p>Merhaba {WebUtility.HtmlEncode(user.FirstName)},</p><p>Hesabını doğrulamak için <a href=\"{link}\">buraya tıkla</a>.</p>";
 
             await mailService.SendAsync(user.Email, "E-posta doğrulama", body);
+        }
+
+        public async Task<bool> ConfirmEmailAsync(Guid userId, string token)
+        {
+            var user = await userManager.FindByIdAsync(userId.ToString());
+
+            if (user == null)
+                return false;
+
+            var result = await userManager.ConfirmEmailAsync(user, token);
+
+            return result.Succeeded;
         }
 
         private static IdentityResult Fail(string message)

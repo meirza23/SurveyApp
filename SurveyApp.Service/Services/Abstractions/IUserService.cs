@@ -10,5 +10,6 @@ namespace SurveyApp.Service.Services.Abstractions
     public interface IUserService
     {
         Task<(IdentityResult identityResult, ValidationResult validationResult)> RegisterUserAsync(RegisterDto registerDto);
+        Task<bool> ConfirmEmailAsync(Guid userId, string token);
     }
 }

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using SurveyApp.Entity.DTOs.Users;
 using SurveyApp.Entity.Entities;
 using SurveyApp.Service.Extensions;
+using SurveyApp.Service.Services.Abstractions;
 using SurveyApp.Service.Services.Concretes;
 
 namespace SurveyApp.Web.Controllers
@@ -12,9 +13,9 @@ namespace SurveyApp.Web.Controllers
     {
         private readonly UserManager<AppUser> userManager;
         private readonly SignInManager<AppUser> signInManager;
-        private readonly UserService userService;
+        private readonly IUserService userService;
 
-        public AuthController(UserManager<AppUser> userManager,SignInManager<AppUser> signInManager, UserService userService)
+        public AuthController(UserManager<AppUser> userManager,SignInManager<AppUser> signInManager, IUserService userService)
                 {
             this.userManager = userManager;
             this.signInManager = signInManager;
@@ -82,6 +83,17 @@ namespace SurveyApp.Web.Controllers
             identityResult.AddToIdentityModelState(ModelState);
 
             return View(registerDto);
+        }
+
+        [AllowAnonymous]
+        [HttpGet]
+        public async Task<IActionResult> ConfirmEmail(Guid userId, string token)
+        {
+            var success = await userService.ConfirmEmailAsync(userId, token);
+
+            TempData["RegisterMessage"] = success ? "E-postanız başarı ile doğrulandı" : "E-postanız doğrulanamadı";
+
+            return RedirectToAction("Login");
         }
 
     }

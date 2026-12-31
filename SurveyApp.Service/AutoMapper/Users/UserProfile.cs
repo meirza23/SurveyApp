@@ -12,6 +12,7 @@ namespace SurveyApp.Service.AutoMapper.Users
         public UserProfile()
         {
             CreateMap<AppUser, UsersLoginDto>().ReverseMap();
+            CreateMap<AppUser, RegisterDto>().ReverseMap();
         }
     }
 }
