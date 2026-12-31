@@ -3,10 +3,11 @@ using MailKit.Security;
 using Microsoft.Extensions.Options;
 using MimeKit;
 using SurveyApp.Service.Helpers.Mails;
+using SurveyApp.Service.Services.Abstractions;
 
 namespace SurveyApp.Service.Services.Concretes
 {
-    public class MailService
+    public class MailService : IMailService
     {
         private readonly MailSettings settings;
         public MailService(IOptions<MailSettings> options)

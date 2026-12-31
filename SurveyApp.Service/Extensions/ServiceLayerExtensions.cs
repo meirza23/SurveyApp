@@ -14,6 +14,7 @@ namespace SurveyApp.Service.Extensions
             var assembly = Assembly.GetExecutingAssembly(); 
             services.AddScoped<ISurveyService, SurveyService>();
             services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IMailService, MailService>();
 
             services.AddAutoMapper(cfg => cfg.AddMaps(assembly));
 

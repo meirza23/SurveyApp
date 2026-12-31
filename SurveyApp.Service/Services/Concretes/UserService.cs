@@ -1,13 +1,14 @@
-﻿using AutoMapper;
+﻿using System.Net;
+using AutoMapper;
 using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Routing;
 using SurveyApp.Data.UnitOfWorks;
 using SurveyApp.Entity.DTOs.Users;
 using SurveyApp.Entity.Entities;
 using SurveyApp.Service.Services.Abstractions;
-using Microsoft.AspNetCore.Routing;
 
 namespace SurveyApp.Service.Services.Concretes
 {
@@ -67,7 +68,13 @@ namespace SurveyApp.Service.Services.Concretes
 
             var link = linkGenerator.GetUriByAction(
                 httpContextAccessor.HttpContext,
+                action: "ConfirmEmail",
+                controller: "Auth",
+                values: new { area = "Admin", userId = user.Id, token = token}
                 );
+            var body = $"<p>Merhaba {WebUtility.HtmlEncode(user.FirstName)},</p><p>Hesabını doğrulamak için <a href=\"{link}\">buraya tıkla</a>.</p>";
+
+            await mailService.SendAsync(user.Email, "E-posta doğrulama", body);
         }
 
         private static IdentityResult Fail(string message)
